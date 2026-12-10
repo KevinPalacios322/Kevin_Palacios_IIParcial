@@ -14,6 +14,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/producto/{id}', [App\Http\Controllers\ProductoController::class, 'search'])->WhereNumber('id')->name('/producto/{id}');
     Route::post('/producto', [App\Http\Controllers\ProductoController::class, 'store'])->name('/producto');
     Route::put('/producto/{id}', [App\Http\Controllers\ProductoController::class, 'update'])->WhereNumber('id')->name('/producto/{id}');
+    Route::delete('/producto/{id}', [App\Http\Controllers\ProductoController::class, 'destroy'])->WhereNumber('id')->name('/producto/{id}');
 });
 
 

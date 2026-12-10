@@ -10,7 +10,10 @@ Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:6,
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/me', [AuthController::class, 'me']);
+    Route::get('/productos', [App\Http\Controllers\ProductoController::class, 'index'])->name('/produtos');
+    Route::get('/producto/{id}', [App\Http\Controllers\ProductoController::class, 'search'])->WhereNumber('id')->name('/producto/{id}');
 });
+
 
 
     

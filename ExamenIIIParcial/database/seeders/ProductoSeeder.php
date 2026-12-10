@@ -14,7 +14,15 @@ class ProductoSeeder extends Seeder
     public function run(): void
     {
 
+        $producto = new Producto();
+        $producto->nombre = 'Producto 1';
+        $producto->codigo = 'P001';
+        $producto->precio = 10.99;
+        $producto->stock = 100;
+        $producto->save();
+
         
 
     }
 }
+

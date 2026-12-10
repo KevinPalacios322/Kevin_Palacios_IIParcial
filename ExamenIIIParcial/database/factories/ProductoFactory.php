@@ -18,10 +18,10 @@ class ProductoFactory extends Factory
     public function definition(): array
     {
         return [
-            'codigo' => this.faker->unique()->bothify('???-#####'),
-            'nombre' => this.faker->words(3, true),
-            'precio' => this.faker->randomFloat(2, 1, 100),
-            'stock' => this.faker->numberBetween(0, 100)
+            'codigo' => $this->faker->unique()->numerify('P###'),
+            'nombre' => $this->faker->words(3, true),
+            'precio' => $this->faker->randomFloat(2, 1, 100),
+            'stock' => $this->faker->numberBetween(0, 100),
         ];
     }
 }

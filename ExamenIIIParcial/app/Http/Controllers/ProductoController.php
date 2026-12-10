@@ -25,4 +25,24 @@ class ProductoController extends Controller
             return response()->json(['message' => 'Producto no encontrado'], 404);
         }
     }
+
+    function store(Request $request) {
+
+        $datos = $request->validate([
+            'nombre' => ['required', 'string', 'max:100'],
+            'codigo' => ['required', 'string', 'max:20', 'unique:productos,codigo'],
+            'precio' => ['required', 'decimal:2', 'min:0'],
+            'stock' => ['required', 'integer', 'min:0'],
+        ]);
+        $producto = new Producto();
+        $producto->nombre = $datos['nombre'];
+        $producto->codigo = $datos['codigo'];
+        $producto->precio = $datos['precio'];
+        $producto->stock = $datos['stock'];
+
+       
+        $producto->save();
+
+        return response()->json($producto, 201);
+    }
 }

@@ -38,6 +38,17 @@ class AuthController extends Controller
         ], 200);
     }
 
+    public function me(Request $request)
+    {
+        $user = $request->user();
+
+        return response()->json([
+            'id' => $user->id,
+            'name' => $user->name,
+            'username' => $user->username,
+        ]);
+    }
+
 
     public function logout(Request $request)
     {

@@ -45,4 +45,23 @@ class ProductoController extends Controller
 
         return response()->json($producto, 201);
     }
+
+    function update(Request $request, $id) {
+        $producto = Producto::find($id);
+
+        if (!$producto) {
+            return response()->json(['message' => 'Producto no encontrado'], 404);
+        }
+
+        $datos = $request->validate([
+            'nombre' => ['sometimes', 'string', 'max:100'],
+            'codigo' => ['sometimes', 'string', 'max:20', 'unique:productos,codigo,' . $id],
+            'precio' => ['sometimes', 'decimal:2', 'min:0'],
+            'stock' => ['sometimes', 'integer', 'min:0'],
+        ]);
+
+        $producto->update($datos);
+
+        return response()->json($producto, 200);
+    }
 }
